@@ -1,0 +1,10 @@
+{
+  "name": "pg-crm",
+  "version": "1.0.0",
+  "description": "PG Room, Rent & WhatsApp Reminder CRM",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  }
+}

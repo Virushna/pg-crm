@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StayOS — Modern PG & Co-Living CRM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Glows -->
+  <div class="ambient-glow glow-1" aria-hidden="true"></div>
+  <div class="ambient-glow glow-2" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Sleek Left Rail -->
+    <aside class="sidebar">
+      <div class="brand-card">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 21h18"/>
+            <path d="M5 21V7l7-4 7 4v14"/>
+            <path d="M9 10h.01"/><path d="M15 10h.01"/>
+            <path d="M9 14h.01"/><path d="M15 14h.01"/>
+            <path d="M10 21v-4h4v4"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-eyebrow">CO-LIVING CRM</div>
+          <h1 id="sidebarPgName">Sunrise Comfort PG</h1>
+          <div class="billing-tag">
+            <span class="pulse-dot"></span>
+            <span>Cycle: <strong id="sidebarMonth">2026-12</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-section-label">WORKSPACE</div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-tab="dashboard">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+          <span>Command Center</span>
+        </button>
+
+        <button class="nav-btn" data-tab="rooms">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+          <span>Rooms &amp; Beds</span>
+          <span class="nav-pill" id="navRoomsPill">30</span>
+        </button>
+
+        <button class="nav-btn" data-tab="members">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Residents &amp; Rent</span>
+          <span class="nav-pill" id="navMembersPill">60</span>
+        </button>
+
+        <button class="nav-btn" data-tab="whatsapp">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>WhatsApp Studio</span>
+          <span class="nav-pill pill-warn" id="navUnpaidPill">18</span>
+        </button>
+
+        <button class="nav-btn" data-tab="settings">
+          <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>PG Configuration</span>
+        </button>
+      </nav>
+
+      <!-- Mini Live Collection Card inside Sidebar -->
+      <div class="sidebar-meter-card">
+        <div class="meter-header">
+          <span>Collection Rate</span>
+          <strong id="sidebarCollectionPct" class="mono">70%</strong>
+        </div>
+        <div class="meter-bar">
+          <div class="meter-fill" id="sidebarCollectionFill" style="width: 70%"></div>
+        </div>
+        <div class="meter-foot" id="sidebarCollectionFoot">42 paid • 18 pending</div>
+      </div>
+
+      <div class="sidebar-quick-actions">
+        <button class="btn btn-primary btn-full" id="openAddMemberBtn">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Onboard Resident</span>
+        </button>
+        <button class="btn btn-whatsapp btn-full" id="openBulkReminderSidebarBtn">
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>Remind Unpaid Dues</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-area">
+      <!-- Sticky Frosted Glass Header -->
+      <header class="topbar">
+        <div class="topbar-title-group">
+          <h2 id="pageTitle">Command Center</h2>
+          <p class="subtitle" id="pageSubtitle">Real-time occupancy, monthly rent telemetry &amp; automated resident outreach</p>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="global-search-wrap">
+            <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="globalQuickSearch" placeholder="Quick jump resident or room..." autocomplete="off" />
+            <kbd>/</kbd>
+            <div class="quick-search-dropdown hidden" id="quickSearchDropdown"></div>
+          </div>
+
+          <button class="btn btn-glass" id="shuffleDemoBtn" title="Randomly align 60 residents across 30 rooms (0, 2, 3 & 4 per room)">
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            <span>Shuffle Demo</span>
+          </button>
+
+          <button class="btn btn-glass" id="exportCsvBtn" title="Export monthly rent ledger as CSV">
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Export CSV</span>
+          </button>
+
+          <button class="btn btn-primary" id="topAddRoomBtn">
+            <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+            <span>New Room</span>
+          </button>
+
+          <button class="icon-btn" id="themeToggleBtn" title="Switch Dark / Light Theme" aria-label="Switch Theme">
+            <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            <svg id="themeIconMoon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Bento KPI Strip -->
+      <section class="kpi-grid" id="kpiStrip">
+        <div class="kpi-card accent-indigo clickable" data-goto="members" data-filter="all">
+          <div class="kpi-top">
+            <span class="kpi-label">Active Residents</span>
+            <div class="kpi-icon indigo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value mono" id="kpiTotalMembers">60</div>
+          <div class="kpi-sub" id="kpiCapacitySub">Out of 104 beds across 30 rooms</div>
+          <div class="kpi-mini-bar"><div id="kpiOccBar" style="width:58%"></div></div>
+        </div>
+
+        <div class="kpi-card accent-emerald clickable" data-goto="members" data-filter="paid">
+          <div class="kpi-top">
+            <span class="kpi-label">Rent Collected</span>
+            <div class="kpi-icon emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value mono text-emerald" id="kpiPaidCount">42</div>
+          <div class="kpi-sub mono" id="kpiPaidAmount">₹0 collected</div>
+          <div class="kpi-mini-bar emerald"><div id="kpiPaidBar" style="width:70%"></div></div>
+        </div>
+
+        <div class="kpi-card accent-amber clickable" data-goto="members" data-filter="unpaid">
+          <div class="kpi-top">
+            <span class="kpi-label">Yet to Pay</span>
+            <div class="kpi-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value mono text-amber" id="kpiUnpaidCount">18</div>
+          <div class="kpi-sub mono" id="kpiUnpaidAmount">₹0 pending dues</div>
+          <div class="kpi-mini-bar amber"><div id="kpiUnpaidBar" style="width:30%"></div></div>
+        </div>
+
+        <div class="kpi-card accent-violet clickable" data-goto="rooms" data-filter="vacant">
+          <div class="kpi-top">
+            <span class="kpi-label">Available Inventory</span>
+            <div class="kpi-icon violet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></svg>
+            </div>
+          </div>
+          <div class="kpi-value mono text-violet" id="kpiVacantBeds">44 Beds</div>
+          <div class="kpi-sub" id="kpiVacantRoomsSub">8 empty rooms • 13 partial rooms</div>
+          <div class="kpi-mini-bar violet"><div id="kpiVacancyBar" style="width:42%"></div></div>
+        </div>
+      </section>
+
+      <!-- TAB 1: COMMAND CENTER DASHBOARD -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <!-- Row 1: Visual Ring Telemetry + Interactive 30-Room Architectural Matrix -->
+        <div class="bento-row-main">
+          <!-- Left: Dual Radial Telemetry Card -->
+          <div class="card telemetry-card">
+            <div class="card-header">
+              <div>
+                <h3>Revenue &amp; Occupancy Telemetry</h3>
+                <p class="card-desc">Live financial collection &amp; sharing mix</p>
+              </div>
+            </div>
+
+            <div class="rings-grid">
+              <div class="ring-widget">
+                <div class="ring-svg-wrap">
+                  <svg viewBox="0 0 120 120" class="donut-svg">
+                    <circle cx="60" cy="60" r="48" class="donut-track" />
+                    <circle cx="60" cy="60" r="48" class="donut-segment emerald" id="rentDonutArc" stroke-dasharray="210 302" />
+                  </svg>
+                  <div class="ring-center">
+                    <strong class="mono" id="rentDonutPct">70%</strong>
+                    <span>Collected</span>
+                  </div>
+                </div>
+                <div class="ring-caption">
+                  <div><span class="dot emerald"></span> Paid: <strong class="mono" id="ringPaidLabel">₹0</strong></div>
+                  <div><span class="dot amber"></span> Due: <strong class="mono" id="ringDueLabel">₹0</strong></div>
+                </div>
+              </div>
+
+              <div class="ring-widget">
+                <div class="ring-svg-wrap">
+                  <svg viewBox="0 0 120 120" class="donut-svg">
+                    <circle cx="60" cy="60" r="48" class="donut-track" />
+                    <circle cx="60" cy="60" r="48" class="donut-segment indigo" id="occDonutArc" stroke-dasharray="175 302" />
+                  </svg>
+                  <div class="ring-center">
+                    <strong class="mono" id="occDonutPct">58%</strong>
+                    <span>Occupied</span>
+                  </div>
+                </div>
+                <div class="ring-caption">
+                  <div><span class="dot indigo"></span> Occupied: <strong class="mono" id="ringOccBeds">60</strong></div>
+                  <div><span class="dot violet"></span> Vacant: <strong class="mono" id="ringFreeBeds">44</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dist-badges" id="occupancyDistribution"></div>
+          </div>
+
+          <!-- Right: Interactive Building Floor Matrix (Digital Twin of 30 Rooms) -->
+          <div class="card matrix-card">
+            <div class="card-header">
+              <div>
+                <h3>Interactive 30-Room Building Matrix</h3>
+                <p class="card-desc">Click any room tile to inspect residents, toggle rent, or assign a vacant bed</p>
+              </div>
+              <div class="matrix-legend">
+                <span><i class="bed-pip paid"></i> Paid</span>
+                <span><i class="bed-pip unpaid"></i> Unpaid</span>
+                <span><i class="bed-pip free"></i> Vacant Bed</span>
+              </div>
+            </div>
+            <div class="building-floors" id="buildingMatrix"></div>
+          </div>
+        </div>
+
+        <!-- Row 2: Unpaid Action Stream + Instant Vacant Admission Slots -->
+        <div class="dashboard-two-col mt-18">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Pending Rent Action Queue</h3>
+                <p class="card-desc">1-click personalized WhatsApp reminder or instant payment settlement</p>
+              </div>
+              <button class="btn btn-sm btn-whatsapp" id="dashStartQueueBtn">
+                <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Launch Bulk Queue</span>
+              </button>
+            </div>
+            <div class="compact-list" id="dashboardUnpaidList"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Ready-to-Assign Vacant Rooms</h3>
+                <p class="card-desc">3-sharing &amp; 4-sharing rooms with immediate bed availability</p>
+              </div>
+              <button class="btn btn-sm btn-glass" data-switch-tab="rooms">Open Room Explorer →</button>
+            </div>
+            <div class="vacant-quick-grid" id="dashboardVacantGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ROOMS & BEDS EXPLORER -->
+      <section class="tab-panel" id="tab-rooms">
+        <div class="toolbar card">
+          <div class="filter-group" id="roomStatusFilters">
+            <button class="chip active" data-room-filter="all">All Rooms (30)</button>
+            <button class="chip" data-room-filter="vacant">Has Vacant Beds</button>
+            <button class="chip" data-room-filter="empty">Completely Free (0)</button>
+            <button class="chip" data-room-filter="partial">Partially Occupied</button>
+            <button class="chip" data-room-filter="full">Full Capacity</button>
+          </div>
+          <div class="toolbar-right">
+            <select id="roomFloorSelect" class="input select-sm">
+              <option value="all">All Floors</option>
+            </select>
+            <select id="roomCapacitySelect" class="input select-sm">
+              <option value="all">All Sharing</option>
+              <option value="3">3-Sharing</option>
+              <option value="4">4-Sharing</option>
+              <option value="other">Other Sharing</option>
+            </select>
+            <input type="search" id="roomSearchInput" class="input input-sm" placeholder="Filter room or resident..." />
+          </div>
+        </div>
+
+        <div class="rooms-grid" id="roomsGrid"></div>
+      </section>
+
+      <!-- TAB 3: RESIDENTS & RENT LEDGER -->
+      <section class="tab-panel" id="tab-members">
+        <div class="toolbar card">
+          <div class="filter-group" id="memberRentFilters">
+            <button class="chip active" data-rent-filter="all">All Residents</button>
+            <button class="chip" data-rent-filter="paid">Paid</button>
+            <button class="chip" data-rent-filter="unpaid">Yet to Pay</button>
+          </div>
+          <div class="toolbar-right">
+            <select id="memberFloorFilter" class="input select-sm">
+              <option value="all">All Floors</option>
+            </select>
+            <input type="search" id="memberSearchInput" class="input input-sm" placeholder="Search name, phone, room..." />
+            <button class="btn btn-sm btn-glass" id="newBillingCycleBtn" title="Reset all residents to Yet to Pay for a new billing month">Start New Month</button>
+            <button class="btn btn-sm btn-primary" id="membersTabAddBtn">+ Onboard Resident</button>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Resident</th>
+                  <th>Allocation</th>
+                  <th>WhatsApp</th>
+                  <th>Monthly Fee</th>
+                  <th>Ledger Status</th>
+                  <th>Outreach Log</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="membersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: WHATSAPP STUDIO -->
+      <section class="tab-panel" id="tab-whatsapp">
+        <div class="wa-studio-grid">
+          <!-- Left: Target Unpaid Audience -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Unpaid Dues Campaign</h3>
+                <p class="card-desc">Select residents with pending fees to dispatch personalized WhatsApp reminders</p>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-sm btn-glass" id="selectAllUnpaidBtn">Toggle All</button>
+                <button class="btn btn-sm btn-whatsapp" id="startGuidedQueueBtn">
+                  <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  <span>Dispatch Selected</span>
+                </button>
+              </div>
+            </div>
+            <div class="whatsapp-mode-banner" id="whatsappModeBanner"></div>
+            <div class="unpaid-checklist" id="whatsappUnpaidChecklist"></div>
+          </div>
+
+          <!-- Right: Template Composer + Realistic Phone Mockup + API Config -->
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Message Composer &amp; Live Phone Preview</h3>
+                  <p class="card-desc">Click any token below to insert dynamic resident variables</p>
+                </div>
+                <button class="btn btn-sm btn-primary" id="saveTemplateBtn">Save Template</button>
+              </div>
+
+              <div class="token-bar" id="waTokenBar">
+                <button type="button" class="token-chip" data-token="{name}">+ {name}</button>
+                <button type="button" class="token-chip" data-token="{room}">+ {room}</button>
+                <button type="button" class="token-chip" data-token="{bed}">+ {bed}</button>
+                <button type="button" class="token-chip" data-token="{amount}">+ {amount}</button>
+                <button type="button" class="token-chip" data-token="{month}">+ {month}</button>
+                <button type="button" class="token-chip" data-token="{upiId}">+ {upiId}</button>
+                <button type="button" class="token-chip" data-token="{pgName}">+ {pgName}</button>
+              </div>
+
+              <div class="composer-split">
+                <textarea id="waTemplateInput" class="input textarea" rows="8"></textarea>
+
+                <!-- Sleek Smartphone WhatsApp Mockup -->
+                <div class="phone-frame">
+                  <div class="phone-header">
+                    <div class="phone-avatar" id="previewAvatar">RS</div>
+                    <div>
+                      <div class="phone-contact" id="previewContactName">Resident Preview</div>
+                      <div class="phone-status">online • WhatsApp Business</div>
+                    </div>
+                  </div>
+                  <div class="phone-chat-canvas">
+                    <div class="wa-bubble-modern">
+                      <pre id="waLivePreview"></pre>
+                      <div class="wa-bubble-meta">10:42 AM <span class="wa-ticks">✓✓</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-two-col">
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Delivery Channel</h3>
+                    <p class="card-desc">Zero-setup deep links or automated Meta Cloud API</p>
+                  </div>
+                </div>
+                <div class="form-grid">
+                  <label class="field">
+                    <span>Active Gateway</span>
+                    <select id="waModeSelect" class="input">
+                      <option value="wa_link">Instant WhatsApp Web / Mobile Link (Zero Setup)</option>
+                      <option value="cloud_api">Meta WhatsApp Business Cloud API (Direct Server Dispatch)</option>
+                    </select>
+                  </label>
+                  <div id="cloudApiFields" class="form-grid hidden">
+                    <label class="field">
+                      <span>Phone Number ID</span>
+                      <input type="text" id="waPhoneNumberId" class="input mono" placeholder="109283746512345" />
+                    </label>
+                    <label class="field">
+                      <span>System User Access Token</span>
+                      <input type="password" id="waAccessToken" class="input mono" placeholder="EAAG..." />
+                    </label>
+                  </div>
+                  <div>
+                    <button class="btn btn-glass btn-sm" id="saveWaModeBtn">Save Channel Config</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Recent Outreach Activity</h3>
+                    <p class="card-desc">Timestamped log of sent reminders</p>
+                  </div>
+                </div>
+                <div class="log-list" id="reminderLogList"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: REAL PG CONFIGURATION -->
+      <section class="tab-panel" id="tab-settings">
+        <div class="dashboard-two-col">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Property Identity &amp; Billing</h3>
+                <p class="card-desc">Customize with your real PG name, UPI handle, and monthly due schedule</p>
+              </div>
+            </div>
+            <form id="pgProfileForm" class="form-grid">
+              <label class="field">
+                <span>Property / PG Name</span>
+                <input type="text" id="profName" class="input" required />
+              </label>
+              <label class="field">
+                <span>Property Address / Branch</span>
+                <input type="text" id="profAddress" class="input" />
+              </label>
+              <div class="two-fields">
+                <label class="field">
+                  <span>Manager / Warden Phone</span>
+                  <input type="text" id="profPhone" class="input mono" />
+                </label>
+                <label class="field">
+                  <span>UPI Handle (Injected in Reminders)</span>
+                  <input type="text" id="profUpi" class="input mono" placeholder="yourpg@upi" />
+                </label>
+              </div>
+              <div class="two-fields">
+                <label class="field">
+                  <span>Active Billing Month</span>
+                  <input type="month" id="profMonth" class="input mono" />
+                </label>
+                <label class="field">
+                  <span>Due Day of Month</span>
+                  <input type="number" id="profDueDay" class="input mono" min="1" max="28" />
+                </label>
+              </div>
+              <div>
+                <button type="submit" class="btn btn-primary">Save Property Profile</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Data Management &amp; Real PG Onboarding</h3>
+                <p class="card-desc">Switch seamlessly from the 30-room / 60-member sandbox to live production data</p>
+              </div>
+            </div>
+            <div class="admin-actions-stack">
+              <div class="admin-action-item">
+                <div>
+                  <strong>Export Full Backup (JSON)</strong>
+                  <p class="muted-small">Save rooms, residents, payment history, and WhatsApp templates.</p>
+                </div>
+                <button class="btn btn-glass btn-sm" id="exportJsonBtn">Download JSON</button>
+              </div>
+
+              <div class="admin-action-item">
+                <div>
+                  <strong>Restore Backup (JSON)</strong>
+                  <p class="muted-small">Upload a previously exported PG database snapshot.</p>
+                </div>
+                <label class="btn btn-glass btn-sm file-btn">
+                  Import JSON
+                  <input type="file" id="importJsonInput" accept=".json" hidden />
+                </label>
+              </div>
+
+              <div class="admin-action-item">
+                <div>
+                  <strong>Clear Demo Residents (Keep 30 Rooms)</strong>
+                  <p class="muted-small">Vacate all sample residents so you can onboard your real PG tenants.</p>
+                </div>
+                <button class="btn btn-danger-outline btn-sm" id="clearDemoMembersBtn">Clear Residents</button>
+              </div>
+
+              <div class="admin-action-item">
+                <div>
+                  <strong>Restore Default 30-Room / 60-Member Demo</strong>
+                  <p class="muted-small">Reset back to the curated 3 &amp; 4-sharing sample dataset.</p>
+                </div>
+                <button class="btn btn-glass btn-sm" id="resetDemoBtn">Reset Demo</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SLIDE-OVER ROOM INSPECTOR DRAWER -->
+  <div class="drawer-backdrop hidden" id="roomDrawerBackdrop">
+    <aside class="room-drawer">
+      <div class="drawer-header">
+        <div>
+          <span class="drawer-eyebrow" id="drawerRoomMeta">FLOOR 1 • 3-SHARING</span>
+          <h3 id="drawerRoomTitle">Room 101</h3>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm btn-glass" id="drawerEditRoomBtn">Configure Room</button>
+          <button class="icon-close" data-close="roomDrawerBackdrop">✕</button>
+        </div>
+      </div>
+      <div class="drawer-stats" id="drawerRoomStats"></div>
+      <div class="drawer-beds-list" id="drawerBedsList"></div>
+    </aside>
+  </div>
+
+  <!-- MODAL: ADD / EDIT MEMBER -->
+  <div class="modal-backdrop hidden" id="memberModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="memberModalTitle">Onboard Resident</h3>
+        <button class="icon-close" data-close="memberModal">✕</button>
+      </div>
+      <form id="memberForm" class="form-grid">
+        <input type="hidden" id="memId" />
+        <label class="field">
+          <span>Resident Full Name *</span>
+          <input type="text" id="memName" class="input" placeholder="e.g. Rahul Sharma" required />
+        </label>
+        <div class="two-fields">
+          <label class="field">
+            <span>WhatsApp Number (with Country Code) *</span>
+            <input type="tel" id="memPhone" class="input mono" placeholder="919876543210" required />
+          </label>
+          <label class="field">
+            <span>Role / Company / University</span>
+            <input type="text" id="memOccupation" class="input" placeholder="Software Engineer" />
+          </label>
+        </div>
+        <div class="two-fields">
+          <label class="field">
+            <span>Room Allocation *</span>
+            <select id="memRoomSelect" class="input" required></select>
+          </label>
+          <label class="field">
+            <span>Monthly Rent (₹) *</span>
+            <input type="number" id="memRent" class="input mono" min="0" step="100" required />
+          </label>
+        </div>
+        <div class="two-fields">
+          <label class="field">
+            <span>Current Cycle Status</span>
+            <select id="memRentStatus" class="input">
+              <option value="unpaid">Yet to Pay (Pending)</option>
+              <option value="paid">Paid</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Payment Channel</span>
+            <select id="memPaymentMethod" class="input">
+              <option value="UPI">UPI</option>
+              <option value="Bank Transfer">Bank Transfer</option>
+              <option value="Cash">Cash</option>
+            </select>
+          </label>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger-outline hidden" id="deleteMemberBtn">Vacate Resident</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn btn-glass" data-close="memberModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Resident</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT ROOM -->
+  <div class="modal-backdrop hidden" id="roomModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="roomModalTitle">Configure Room</h3>
+        <button class="icon-close" data-close="roomModal">✕</button>
+      </div>
+      <form id="roomForm" class="form-grid">
+        <input type="hidden" id="rmId" />
+        <div class="two-fields">
+          <label class="field">
+            <span>Room Number *</span>
+            <input type="text" id="rmNumber" class="input mono" placeholder="e.g. 101" required />
+          </label>
+          <label class="field">
+            <span>Floor *</span>
+            <input type="number" id="rmFloor" class="input mono" min="0" max="20" value="1" required />
+          </label>
+        </div>
+        <div class="two-fields">
+          <label class="field">
+            <span>Sharing Capacity *</span>
+            <select id="rmCapacity" class="input">
+              <option value="1">1-Sharing (Private)</option>
+              <option value="2">2-Sharing (Twin)</option>
+              <option value="3" selected>3-Sharing (Triple)</option>
+              <option value="4">4-Sharing (Quad)</option>
+              <option value="5">5-Sharing</option>
+              <option value="6">6-Sharing</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Climate Tier</span>
+            <select id="rmType" class="input">
+              <option value="Non-AC">Standard Non-AC</option>
+              <option value="AC">Climate AC</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          <span>Default Rent per Bed (₹) *</span>
+          <input type="number" id="rmRent" class="input mono" min="0" step="100" value="7000" required />
+        </label>
+        <label class="checkbox-row" id="syncMemberRentsWrap">
+          <input type="checkbox" id="rmSyncRents" />
+          <span>Sync new bed rate to current residents in this room</span>
+        </label>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger-outline hidden" id="deleteRoomBtn">Delete Empty Room</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn btn-glass" data-close="roomModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Room</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: GUIDED WHATSAPP BULK DISPATCHER -->
+  <div class="modal-backdrop hidden" id="waQueueModal">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3>WhatsApp Guided Dispatcher</h3>
+          <p class="muted-small mono" id="waQueueProgressText">RESIDENT 1 OF 18</p>
+        </div>
+        <button class="icon-close" data-close="waQueueModal">✕</button>
+      </div>
+      <div class="queue-body">
+        <div class="queue-member-banner">
+          <div>
+            <h4 id="queueMemberName">Resident Name</h4>
+            <p class="muted-small mono" id="queueMemberMeta">Room 101 • +91 9845010100 • Pending: ₹7,500</p>
+          </div>
+          <span class="badge badge-unpaid">Yet to Pay</span>
+        </div>
+        <label class="field">
+          <span>Personalized Message Payload (Editable)</span>
+          <textarea id="queueMessagePreview" class="input textarea" rows="6"></textarea>
+        </label>
+        <div class="queue-actions-bar">
+          <button type="button" class="btn btn-glass" id="queueCopyBtn">Copy Text</button>
+          <button type="button" class="btn btn-glass" id="queueSkipBtn">Skip →</button>
+          <div class="spacer"></div>
+          <button type="button" class="btn btn-whatsapp" id="queueSendNextBtn">Open WhatsApp &amp; Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
